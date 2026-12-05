@@ -1,8 +1,31 @@
 # Brandr Lab
 
-> Brandr Lab baut für Coaches und Berater mit Online-Angebot im DACH-Raum ein Content-System: Posts und Reels in der Stimme des Kunden, mit Codewort-Funnel über Funnelspot, damit aus Content Erstgespräche werden. Kanäle: Instagram und LinkedIn.
+> Brandr Lab ist ein Content-Service für Business-Coaches, Marketing-Coaches und B2B-Berater im DACH-Raum. Kunden nehmen einmal Material auf, Brandr Lab produziert daraus jeden Monat Posts, Reels und Karussells für Instagram und LinkedIn, mit einem Codewort-Funnel, der Interessenten per DM ins Erstgespräch bringt. Gemessen wird an Anfragen, nicht an Likes. Versprechen: Anfragen aus deinem Content, oder wir arbeiten gratis weiter.
 
-- [Startseite](https://brandrlab.de/): Ablauf, Team, Fragen
-- Kontakt: hallo@brandrlab.de
-- Gründer: Lukas Hartfiel. Grafik und Text: Lisa.
+## Seiten
+- [Startseite](https://brandrlab.de/): Überblick über Angebot, Versprechen, Ablauf, Zielgruppe und Team
+- [Angebot](https://brandrlab.de/angebot/): Einrichtung, Pakete Autopilot und Wachstum, Leistungen pro Monat, Versprechen, Fragen
+- [Ablauf](https://brandrlab.de/ablauf/): fünf Schritte vom Erstgespräch bis zur Anfrage, die ersten drei Monate
+- [Für wen](https://brandrlab.de/fuer-wen/): für wen Brandr Lab passt und für wen nicht, und der Weg dahin
+- [Über uns](https://brandrlab.de/ueber-uns/): Lukas Hartfiel und Lisa, Arbeit mit KI, Werte
+- [Kontakt](https://brandrlab.de/kontakt/): Erstgespräch per E-Mail, Instagram oder LinkedIn anfragen
+- [Blog](https://brandrlab.de/blog/): kostenlose Anleitungen für Coaches und Berater
+
+## Blog
+- [Angebot als Coach schärfen: 5 Schritte zu einem Angebot, das sich verkauft](https://brandrlab.de/blog/angebot-schaerfen-coach.html): Fünf Schritte zu einem Coaching-Angebot, das Interessenten sofort verstehen und kaufen.
+- [Erste Kunden als Coach gewinnen: zahlende Kunden ohne große Reichweite](https://brandrlab.de/blog/erste-kunden-coach.html): Der direkte Weg zu den ersten zahlenden Kunden als Coach, ohne auf Follower zu warten.
+- [Instagram für Coaches: die ersten 90 Tage Sichtbarkeit aufbauen](https://brandrlab.de/blog/instagram-sichtbarkeit-coach.html): Was Coaches in den ersten 90 Tagen auf Instagram tun sollten und was sie lassen können.
+- [LinkedIn-Profil für Coaches und Berater: so bringt es Anfragen](https://brandrlab.de/blog/linkedin-profil-coach.html): Foto, Headline, Info-Bereich und Featured: so wird dein LinkedIn-Profil zur Anlaufstelle für Anfragen.
+- [Erstgespräch führen als Coach: vom Interesse zum Kunden, ohne Druck](https://brandrlab.de/blog/erstgespraech-fuehren.html): Ein klarer Ablauf fürs Erstgespräch: zuhören, Ergebnis zeigen, Preis nennen, Entscheidung lassen.
+- [Content ohne Zeit: einmal aufnehmen, einen Monat lang posten](https://brandrlab.de/blog/content-ohne-zeit.html): Ein Aufnahmetag, ein Monat Content: so geht Content mit wenig Zeit für Coaches und Berater.
+- [Codewort-Funnel erklärt: vom Kommentar über die DM zum Termin](https://brandrlab.de/blog/codewort-funnel.html): So wird aus einem Kommentar mit Codewort ein Gespräch: der Funnel in vier Schritten erklärt.
+- [SEO für Coaches: So findet dich, wer nach deinem Thema sucht](https://brandrlab.de/blog/seo-fuer-coaches.html): Sieben Schritte, mit denen deine Website bei Google für die Fragen deiner Kunden auftaucht.
+- [GEO: So empfehlen dich ChatGPT, Perplexity und Google](https://brandrlab.de/blog/geo-ki-suche.html): Wie KI-Suchmaschinen Antworten bauen und was du tun kannst, damit dein Name darin vorkommt.
+
+## Fakten
+- Zielgruppe: Business- und Marketing-Coaches, B2B-Berater und Trainer mit verkauftem Angebot (Richtwert ab 1.000 €)
+- Kanäle: Instagram und LinkedIn
+- Team: Lukas Hartfiel (Gründer, Strategie, Content, Funnel) und Lisa (Grafik, Design, Text), mit eigenem KI-System
+- Preise: werden im Erstgespräch genannt
+- Kontakt: hallo@brandrlab.de · Instagram @brandr.lab
 - Brandr Lab ist eine Marke der durchgebrannt LLC.
