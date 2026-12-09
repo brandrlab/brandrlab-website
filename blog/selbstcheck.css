@@ -28,4 +28,4 @@
 .sc-meldung{margin:16px 0 0;color:var(--cr)!important;font-weight:700}
 .sc-schritte li{margin:10px 0}
 @media(max-width:760px){.sc-score{top:64px}.sc-fragen li,.sc-karte{padding:20px}.sc-form{padding:26px 20px}.sc-wahl button{flex:1}}
-.sc-iframe{display:block;width:100%;height:720px;border:0;margin-top:16px;background:#fff;border-radius:12px}
+.sc-iframe{display:block;width:100%;height:600px;border:0;margin-top:16px;background:#fff;border-radius:12px}
