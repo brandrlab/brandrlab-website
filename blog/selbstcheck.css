@@ -1,0 +1,31 @@
+/* Selbstcheck "Anfragen statt Likes" – nutzt nur die Variablen aus blog.css */
+.bc{color:var(--li);text-decoration:none}
+.sc{margin-top:40px}
+.sc-score{position:sticky;top:64px;z-index:4;background:var(--pa);padding:14px 0 12px;border-bottom:1px solid #11111012}
+.sc-zahl{font-weight:800;font-size:18px}
+.sc-balken{height:8px;border-radius:999px;background:var(--st);margin-top:8px;overflow:hidden}.sc-balken i{display:block;height:100%;width:0;background:var(--li);transition:width .25s}
+.sc-fragen{list-style:none;padding:0;margin:24px 0 0;counter-reset:f}
+.sc-fragen li{background:#fff;border:1px solid #11111012;border-radius:22px;padding:24px 26px;margin:14px 0}
+.sc-fragen .mono{color:var(--gr)}.sc-fragen h3{margin:8px 0 6px;font-size:21px;line-height:28px}.sc-fragen p{margin:0 0 14px;color:var(--gr)}
+.sc-wahl{display:flex;gap:10px}
+.sc-wahl button{min-height:44px;min-width:96px;padding:10px 22px;border-radius:999px;border:1px solid #11111030;background:#fff;font:700 16px 'Plus Jakarta Sans',sans-serif;color:var(--ink);cursor:pointer}
+.sc-wahl button[aria-pressed=true]{background:var(--ink);color:var(--cr);border-color:var(--ink)}
+.sc-wahl button.ja[aria-pressed=true]{background:var(--li);color:var(--ink);border-color:var(--li)}
+.sc-wahl button:focus-visible,.sc-senden:focus-visible{outline:3px solid var(--dl);outline-offset:2px}
+.sc-band{background:var(--void);color:var(--cr);border-radius:24px;padding:30px 32px;margin:34px 0 10px}.sc-band .mono{color:var(--li)}.sc-band h3{color:var(--cr);margin:10px 0 6px}.sc-band p{color:var(--mu);margin:0}
+.sc-karte{background:#fff;border:1px solid #11111012;border-left:4px solid var(--li);border-radius:0 22px 22px 0;padding:24px 26px;margin:16px 0}
+.sc-karte .mono{color:var(--gr)}.sc-karte h4{font-size:19px;line-height:27px;margin:8px 0 12px}.sc-karte ol{margin:6px 0 16px}
+.sc-prompt{background:var(--sf);color:var(--cr);border-radius:14px;padding:16px 18px;font:400 14px/22px 'JetBrains Mono',monospace;white-space:pre-wrap;user-select:none;-webkit-user-select:none;max-height:180px;overflow:hidden;position:relative}
+.sc-prompt:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(transparent,var(--sf))}
+.sc-hinweis{font-size:16px;color:var(--gr);margin:12px 0 0}.sc-hinweis a{color:var(--dl)}
+.sc-form{background:var(--void);color:var(--cr);border-radius:28px;padding:38px;margin:40px 0}
+.sc-form .mono{color:var(--li)}.sc-form h3{color:var(--cr);margin:10px 0 6px}.sc-form p{color:var(--mu)}
+.sc-form label{display:block;margin:16px 0 0;font-weight:700;font-size:15px}
+.sc-form input[type=text],.sc-form input[type=email]{display:block;width:100%;margin-top:6px;min-height:48px;padding:12px 16px;border-radius:14px;border:1px solid #ffffff30;background:var(--sf);color:var(--cr);font:400 17px 'Plus Jakarta Sans',sans-serif}
+.sc-ok{display:flex!important;gap:12px;font-weight:400!important;color:var(--mu)}.sc-ok input{width:22px;height:22px;flex:none;margin-top:4px}.sc-ok a{color:var(--li)}
+.sc-senden{margin-top:22px;min-height:52px;padding:14px 28px;border:0;border-radius:999px;background:var(--li);color:var(--ink);font:700 17px 'Plus Jakarta Sans',sans-serif;cursor:pointer;max-width:100%}
+.sc-senden[disabled]{opacity:.6;cursor:wait}
+.sc-meldung{margin:16px 0 0;color:var(--cr)!important;font-weight:700}
+.sc-schritte li{margin:10px 0}
+@media(max-width:760px){.sc-score{top:64px}.sc-fragen li,.sc-karte{padding:20px}.sc-form{padding:26px 20px}.sc-wahl button{flex:1}}
+.sc-iframe{display:block;width:100%;height:600px;border:0;margin-top:16px;background:#fff;border-radius:12px}
