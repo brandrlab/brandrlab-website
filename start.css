@@ -126,7 +126,10 @@ body.start{font-size:17px;line-height:1.6}
 .js .h2o h1 .z>span{transform:translateY(105%)}
 .js .h2o h1.da .z>span{transform:none;transition:transform .6s var(--out);transition-delay:var(--d,0s)}
 @media(prefers-reduced-motion:reduce){
-.js .fly,.js .hoch,.js .h2o h1 .z>span{opacity:1!important;transform:none!important;transition:none!important}
+/* Sanfte Variante (10.12.2026): weich einblenden statt fliegen, auch im Instagram-Browser */
+.js .fly,.js .hoch,.js .h2o h1 .z>span{transform:none!important}
+.js .fly.da,.js .hoch.da{transition:opacity .9s ease var(--d,0s)!important}
+.js .h2o h1{opacity:0}.js .h2o h1.da{opacity:1;transition:opacity .9s ease}
 .lauf .spur{animation:none}
 }
 /* Hero-Überschrift: Größe folgt der Textspalte, nicht dem Fenster (10.12.2026). Längste Zeile ≈ 4,96 em */

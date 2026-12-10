@@ -5,7 +5,7 @@
 <meta property="og:title" content="Brandr Lab · Content für Coaches und Berater, gemessen an Anfragen"><meta property="og:description" content="Brandr Lab macht Posts, Reels und Karussells für Business-Coaches und B2B-Berater im DACH-Raum. Einmal aufnehmen, jeden Monat Content, Anfragen per DM. Gemessen an Anfragen, nicht an Likes.">
 <meta property="og:image" content="https://brandrlab.de/bilder/og-bild-1200x630.png"><meta property="og:url" content="https://brandrlab.de/"><meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://brandrlab.de/#org", "name": "Brandr Lab", "url": "https://brandrlab.de/", "logo": "https://brandrlab.de/bilder/brandrlab-symbol-dunkel.svg", "email": "hallo@brandrlab.de", "slogan": "Anfragen aus deinem Content, oder wir arbeiten gratis weiter.", "description": "Content-Service für Business-Coaches und B2B-Berater im DACH-Raum: Posts, Reels und Karussells für Instagram und LinkedIn aus einem Aufnahmeblock, mit Codewort-Funnel, der Anfragen per DM bringt.", "founder": {"@type": "Person", "name": "Lukas Hartfiel"}, "parentOrganization": {"@type": "Organization", "name": "durchgebrannt LLC"}, "areaServed": ["DE", "AT", "CH"], "knowsAbout": ["Content-Marketing", "Instagram-Marketing", "LinkedIn-Marketing", "Reels", "Leadgenerierung für Coaches", "SEO", "Generative Engine Optimization"], "sameAs": ["https://www.instagram.com/brandr.lab/", "https://www.linkedin.com/company/brandr-lab/"]}, {"@type": "Service", "name": "Content-Service für Coaches und Berater", "provider": {"@id": "https://brandrlab.de/#org"}, "areaServed": ["DE", "AT", "CH"], "serviceType": "Done-for-you Content-Produktion mit Codewort-Funnel", "audience": {"@type": "Audience", "audienceType": "Business-Coaches, Marketing-Coaches, B2B-Berater und Trainer"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was kostet Brandr Lab?", "acceptedAnswer": {"@type": "Answer", "text": "Es gibt zwei Pakete, Autopilot und Wachstum, plus eine einmalige Einrichtung. Die aktuellen Preise nennen wir im Erstgespräch, sobald klar ist, ob wir zu dir passen."}}, {"@type": "Question", "name": "Wie viel Aufwand habe ich?", "acceptedAnswer": {"@type": "Answer", "text": "Einen Aufnahmeblock zum Start und danach kurze Freigaben. Neues Material brauchen wir etwa alle drei Monate. Wir sagen dir jedes Mal genau, was wir brauchen."}}, {"@type": "Question", "name": "Klingt das nicht nach KI?", "acceptedAnswer": {"@type": "Answer", "text": "Unser KI-System bereitet vor, Lukas und Lisa prüfen jeden Text von Hand und bringen ihn auf deine Stimme. Wir sagen offen, dass wir KI nutzen, und kennzeichnen KI-Inhalte, wo es Pflicht ist."}}, {"@type": "Question", "name": "Für wen ist Brandr Lab nicht geeignet?", "acceptedAnswer": {"@type": "Answer", "text": "Wenn dein Angebot sich noch nicht verkauft, wenn du Heil- oder Gesundheitsversprechen machst oder wenn du ohne eigenes Gesicht verkaufen willst, sind wir nicht die Richtigen. Für den Weg dahin findest du im Blog kostenlose Anleitungen."}}, {"@type": "Question", "name": "Welche Kanäle betreut Brandr Lab?", "acceptedAnswer": {"@type": "Answer", "text": "Instagram und LinkedIn. Auf Instagram holt ein Codewort Interessenten per DM, auf LinkedIn führt ein Link im ersten Kommentar zu deiner Landingpage."}}]}]}</script>
-<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/start.css?v=2"></head><body class="start">
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/start.css?v=3"></head><body class="start">
 <script>document.documentElement.classList.add('js');addEventListener('DOMContentLoaded',function(){if(!window.blStart)document.documentElement.classList.remove('js')})</script>
 <nav class="dark"><div class="w"><a href="/" aria-label="Brandr Lab Startseite"><img src="/bilder/brandrlab-lockup-horizontal-dunkel.svg" alt="Brandr Lab"></a><span class="sp"></span><a href="/angebot/">Angebot</a><a href="/ablauf/">Ablauf</a><a href="/fuer-wen/">Für wen</a><a href="/ueber-uns/">Über uns</a><a href="/blog/">Blog</a><a class="btn" href="/termin/">Termin buchen</a></div></nav>
 <header class="h2o dark"><div class="grain"></div><div class="w">
@@ -134,7 +134,9 @@
   var h1=document.getElementById('h1');
   function zeig(e){e.classList.add('da')}
   function alles(){els.forEach(zeig);if(h1)zeig(h1)}
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){alles();return}
+  if(!('IntersectionObserver' in window)){alles();return}
+  /* Bewegung reduzieren (meldet u. a. der Instagram-Browser): nur weich einblenden, nichts fliegt oder wandert */
+  var sanft=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){zeig(e.target);io.unobserve(e.target)}})},{rootMargin:'0px 0px -20% 0px'});
   els.forEach(function(e){io.observe(e)});
   requestAnimationFrame(function(){if(h1)zeig(h1)});
@@ -149,7 +151,7 @@
   function lauf(){
     tick=false;
     els.forEach(function(e){if(!e.classList.contains('da')&&e.getBoundingClientRect().top<vh*.8)zeig(e)});
-    if(st&&dr){
+    if(st&&dr&&!sanft){
       var r=st.getBoundingClientRect(),h=r.height-vh;
       if(r.top<vh&&r.bottom>0){
         var p=Math.min(1,Math.max(0,-r.top/(h>0?h:1)));
@@ -164,21 +166,5 @@
   if(w&&f)w.addEventListener('scroll',function(){var m=w.scrollWidth-w.clientWidth;f.style.transform='scaleX('+(.2+.8*(m?w.scrollLeft/m:0))+')'},{passive:true});
 })();
 </script>
-<script>/* Pruefanzeige nur mit ?diag im Link (Fehlersuche Instagram-Browser) */
-if(/[?&]diag/.test(location.search))(function(){
-  var t0=performance.now(),b=document.createElement('pre');
-  b.style.cssText='position:fixed;left:6px;right:6px;bottom:6px;z-index:99999;margin:0;padding:8px;background:#000d;color:#C8F135;font:11px/1.35 monospace;white-space:pre-wrap;border-radius:8px;pointer-events:none';
-  document.body.appendChild(b);
-  var mm=function(q){try{return matchMedia(q).matches}catch(e){return 'err'}};
-  function z(){
-    var el=document.querySelectorAll('.fly,.hoch'),da=0;for(var i=0;i<el.length;i++)if(el[i].classList.contains('da'))da++;
-    var f=document.querySelector('.fly'),cs=f?getComputedStyle(f):null;
-    b.textContent=['Version: 3 (Animations-Fix)','js-Klasse: '+document.documentElement.classList.contains('js'),'Skript gelaufen: '+!!window.blStart,'Eingeblendet: '+da+' von '+el.length,
-    'Bewegung reduzieren: '+mm('(prefers-reduced-motion: reduce)'),'IntersectionObserver: '+('IntersectionObserver' in window),
-    'Fenster: '+innerWidth+'x'+innerHeight+' scrollY '+Math.round(scrollY),'Drift: '+((document.getElementById('drift')||{}).style||{}).transform,
-    'Erstes Fly: opacity '+(cs?cs.opacity:'-')+' transition '+(cs?cs.transitionDuration:'-'),'Zeit seit Start: '+Math.round(performance.now()-t0)+' ms',navigator.userAgent].join('\n');
-  }
-  z();setInterval(z,500);addEventListener('scroll',z,{passive:true});
-})();</script>
 
 </body></html>
