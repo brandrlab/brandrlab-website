@@ -164,4 +164,21 @@
   if(w&&f)w.addEventListener('scroll',function(){var m=w.scrollWidth-w.clientWidth;f.style.transform='scaleX('+(.2+.8*(m?w.scrollLeft/m:0))+')'},{passive:true});
 })();
 </script>
+<script>/* Pruefanzeige nur mit ?diag im Link (Fehlersuche Instagram-Browser) */
+if(/[?&]diag/.test(location.search))(function(){
+  var t0=performance.now(),b=document.createElement('pre');
+  b.style.cssText='position:fixed;left:6px;right:6px;bottom:6px;z-index:99999;margin:0;padding:8px;background:#000d;color:#C8F135;font:11px/1.35 monospace;white-space:pre-wrap;border-radius:8px;pointer-events:none';
+  document.body.appendChild(b);
+  var mm=function(q){try{return matchMedia(q).matches}catch(e){return 'err'}};
+  function z(){
+    var el=document.querySelectorAll('.fly,.hoch'),da=0;for(var i=0;i<el.length;i++)if(el[i].classList.contains('da'))da++;
+    var f=document.querySelector('.fly'),cs=f?getComputedStyle(f):null;
+    b.textContent=['Version: 3 (Animations-Fix)','js-Klasse: '+document.documentElement.classList.contains('js'),'Skript gelaufen: '+!!window.blStart,'Eingeblendet: '+da+' von '+el.length,
+    'Bewegung reduzieren: '+mm('(prefers-reduced-motion: reduce)'),'IntersectionObserver: '+('IntersectionObserver' in window),
+    'Fenster: '+innerWidth+'x'+innerHeight+' scrollY '+Math.round(scrollY),'Drift: '+((document.getElementById('drift')||{}).style||{}).transform,
+    'Erstes Fly: opacity '+(cs?cs.opacity:'-')+' transition '+(cs?cs.transitionDuration:'-'),'Zeit seit Start: '+Math.round(performance.now()-t0)+' ms',navigator.userAgent].join('\n');
+  }
+  z();setInterval(z,500);addEventListener('scroll',z,{passive:true});
+})();</script>
+
 </body></html>
