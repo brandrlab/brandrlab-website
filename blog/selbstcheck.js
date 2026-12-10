@@ -1,6 +1,14 @@
 /* Selbstcheck "Anfragen statt Likes". Keine Drittanbieter-Skripte, keine Cookies.
    Das Funnelspot-Formular lädt erst nach Klick, mit Score und Antworten vorbelegt. Volltexte der Prompts stehen nicht in dieser Seite. */
 (function(){
+  // Kontakt-ID aus dem Instagram-Link einmal merken und sofort aus der Adresszeile nehmen,
+  // damit ein kopierter oder weitergeleiteter Link den Kontakt nicht ueberschreibt.
+  var KID = null;
+  try {
+    var u = new URL(location.href), k = u.searchParams.get('contact_id');
+    if(k && /^[A-Za-z0-9]{10,40}$/.test(k)) KID = k;
+    if(u.searchParams.has('contact_id')){ u.searchParams.delete('contact_id'); history.replaceState(null,'',u.pathname+u.search+u.hash); }
+  } catch(e){}
   var FORMULAR = "https://api.leadconnectorhq.com/widget/form/QqKO1wQacrjuziFgzUfe"; // Funnelspot-Formular, startet den Double-Opt-in
   var DATEN = JSON.parse(document.getElementById('sc-daten').textContent);
   var BAENDER = [
@@ -78,8 +86,7 @@
     q.set('selbstcheck_antworten', DATEN.map(function(f){return f.nr+':'+(antworten[f.nr]?'ja':'nein')}).join(', '));
     new URLSearchParams(location.search).forEach(function(v,k){if(/^utm_/.test(k))q.set(k,v)});
     // Kommt der Besuch aus der Instagram-Automation, haengt die Funnelspot-Kontakt-ID am Link: dann aktualisiert das Formular diesen Kontakt statt einen doppelten anzulegen.
-    var kid = new URLSearchParams(location.search).get('contact_id');
-    if(kid && /^[A-Za-z0-9]{10,40}$/.test(kid)) q.set('contact_id', kid);
+    if(KID) q.set('contact_id', KID);
     var r = $('sc-rahmen'); r.textContent = '';
     r.appendChild(el('iframe',{src:FORMULAR+'?'+q.toString(),title:'Lösungsplan anfordern','class':'sc-iframe',loading:'eager'}));
     this.hidden = true;
