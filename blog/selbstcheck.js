@@ -77,6 +77,9 @@
     q.set('selbstcheck_neins', neins.length ? '|'+neins.join('|')+'|' : '');
     q.set('selbstcheck_antworten', DATEN.map(function(f){return f.nr+':'+(antworten[f.nr]?'ja':'nein')}).join(', '));
     new URLSearchParams(location.search).forEach(function(v,k){if(/^utm_/.test(k))q.set(k,v)});
+    // Kommt der Besuch aus der Instagram-Automation, haengt die Funnelspot-Kontakt-ID am Link: dann aktualisiert das Formular diesen Kontakt statt einen doppelten anzulegen.
+    var kid = new URLSearchParams(location.search).get('contact_id');
+    if(kid && /^[A-Za-z0-9]{10,40}$/.test(kid)) q.set('contact_id', kid);
     var r = $('sc-rahmen'); r.textContent = '';
     r.appendChild(el('iframe',{src:FORMULAR+'?'+q.toString(),title:'Lösungsplan anfordern','class':'sc-iframe',loading:'eager'}));
     this.hidden = true;
