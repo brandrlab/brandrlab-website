@@ -39,3 +39,5 @@ footer{background:var(--void);color:var(--mu);font-size:13px;border-top:1px soli
 body{padding-bottom:76px}.wa{bottom:90px}footer .w a:nth-child(n+6){display:none}}
 /* Tablet-Breite: Menü und Fußzeile passen in die Zeile (10.12.2026) */
 @media(max-width:1000px){nav .w{gap:18px}nav a{white-space:nowrap}footer .w{flex-wrap:wrap;gap:14px 22px}}
+/* Handy: WhatsApp-Kreis weg, die untere Leiste hat schon WhatsApp (10.12.2026) */
+@media(max-width:760px){.wa{display:none}}
