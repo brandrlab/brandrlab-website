@@ -54,28 +54,9 @@
       bs[0].setAttribute('aria-pressed', antworten[f.nr]===true);
       bs[1].setAttribute('aria-pressed', antworten[f.nr]===false);
     });
-    $('sc-ja').textContent = s.ja; $('sc-offen').textContent = PFLICHT - s.beantwortet;
+    $('sc-ja').textContent = s.beantwortet; $('sc-offen').textContent = PFLICHT - s.beantwortet;
     $('sc-fort').style.width = (s.beantwortet*100/PFLICHT)+'%';
-    var erg = $('sc-ergebnis'); erg.hidden = s.beantwortet === 0 && s.personalBeantwortet === 0;
-    var b = band(s.ja);
-    $('sc-band-punkte').textContent = s.ja+' von 10 Punkten'+(s.beantwortet===PFLICHT?(s.personalBeantwortet?' · Bonus Personal: '+s.personalJa+' von '+s.personalBeantwortet:''):' · noch '+(PFLICHT-s.beantwortet)+' Fragen offen');
-    $('sc-band-titel').textContent = b.titel; $('sc-band-text').textContent = b.text;
-    var karten = $('sc-karten'); karten.textContent = '';
-    var neins = DATEN.filter(function(f){return antworten[f.nr]===false});
-    if(s.beantwortet===PFLICHT && neins.length===0){karten.appendChild(el('p',{},'Keine offenen Baustellen. Halte den Rhythmus mit einem festen Plan für eure Beiträge.'));return;}
-    if(neins.length===0){karten.appendChild(el('p',{},'Zu jedem Nein erscheint hier, was du tun kannst.'));return;}
-    neins.forEach(function(f){
-      var k = el('div',{'class':'sc-karte'});
-      k.appendChild(el('div',{'class':'mono'},'Lücke '+f.nr+' · '+f.titel));
-      k.appendChild(el('h4',{},f.todo));
-      k.appendChild(el('strong',{},'So löst du es'));
-      var ol = el('ol'); f.fix.forEach(function(x){ol.appendChild(el('li',{},x))}); k.appendChild(ol);
-      k.appendChild(el('strong',{},'Dein KI-Prompt (Vorschau)'));
-      k.appendChild(el('div',{'class':'sc-prompt','aria-label':'Vorschau des KI-Prompts'},f.vorschau));
-      var h = el('p',{'class':'sc-hinweis'},'Du willst den kompletten KI-Prompt? ');
-      var a = el('a',{href:'#sc-form'},'Lass dir deine Auswertung per E-Mail schicken.'); h.appendChild(a); k.appendChild(h);
-      karten.appendChild(k);
-    });
+    // Ergebnis und Tipps gibt es nur per Mail (Entscheidung Lukas 12.12.2026), auf der Seite nur der Fortschritt.
   }
   zeichnen();
 
@@ -83,7 +64,7 @@
   function melden(t){meldung.textContent=t;meldung.hidden=false;}
   $('sc-oeffnen').addEventListener('click',function(){
     var s = stand();
-    if(s.beantwortet<PFLICHT){melden('Beantworte bitte zuerst die Fragen 1 bis 10, dann passt dein Plan. Die Bonusfragen zum Personal sind freiwillig.');document.getElementById('selbstcheck').scrollIntoView();return;}
+    if(s.beantwortet<PFLICHT){melden('Beantworte bitte zuerst die Fragen 1 bis 10, dann passt dein Ergebnis. Die Bonusfragen zum Personal sind freiwillig.');document.getElementById('selbstcheck').scrollIntoView();return;}
     meldung.hidden = true;
     var neins = DATEN.filter(function(f){return antworten[f.nr]===false}).map(function(f){return f.nr});
     var q = new URLSearchParams();
