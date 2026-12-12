@@ -1,4 +1,4 @@
-/* Selbstcheck "Anfragen statt Likes" – nutzt nur die Variablen aus blog.css */
+/* Sichtbarkeits-Check für Chefs, nutzt nur die Variablen aus blog.css */
 .bc{color:var(--li);text-decoration:none}
 .sc{margin-top:40px}
 .sc-score{position:sticky;top:64px;z-index:4;background:var(--pa);padding:14px 0 12px;border-bottom:1px solid #11111012}
@@ -29,3 +29,5 @@
 .sc-schritte li{margin:10px 0}
 @media(max-width:760px){.sc-score{top:64px}.sc-fragen li,.sc-karte{padding:20px}.sc-form{padding:26px 20px}.sc-wahl button{flex:1}}
 .sc-iframe{display:block;width:100%;height:600px;border:0;margin-top:16px;background:#fff;border-radius:12px}
+
+.sc-gruppe{list-style:none;margin:34px 0 0;padding:0}.sc-gruppe .mono{color:var(--dl)}

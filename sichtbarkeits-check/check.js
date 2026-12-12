@@ -1,4 +1,4 @@
-/* Selbstcheck "Anfragen statt Likes". Keine Drittanbieter-Skripte, keine Cookies.
+/* Sichtbarkeits-Check für Chefs. Keine Drittanbieter-Skripte, keine Cookies.
    Das Funnelspot-Formular lädt erst nach Klick, mit Score und Antworten vorbelegt. Volltexte der Prompts stehen nicht in dieser Seite. */
 (function(){
   // Kontakt-ID aus dem Instagram-Link einmal merken und sofort aus der Adresszeile nehmen,
@@ -11,10 +11,13 @@
   } catch(e){}
   var FORMULAR = "https://api.leadconnectorhq.com/widget/form/QqKO1wQacrjuziFgzUfe"; // Funnelspot-Formular, startet den Double-Opt-in
   var DATEN = JSON.parse(document.getElementById('sc-daten').textContent);
+  // Score zaehlt nur Frage 1 bis 10 (Sichtbarkeit). Frage 11 und 12 (Personal) zaehlen separat.
+  var GESAMT = DATEN.length, SCOREMAX = 10;
+  var GRUPPEN = {1:"Teil 1 · Sichtbarkeit und Anfragen",11:"Teil 2 · Personal, falls ihr Leute sucht"};
   var BAENDER = [
-    {min:8, titel:"Läuft: kaum Lücken an den Grundlagen", text:"Du verlierst kaum Anfragen an Grundlagen. Der nächste Hebel ist Regelmäßigkeit + ein fester Aufnahmetag, damit es so bleibt."},
-    {min:5, titel:"Lücken: Content ja, System nein", text:"Du hast Content, aber kein System. Die größten Hebel sind fast immer: Profil in 3 Sekunden klar, Hook in 3 Sekunden, CTA in jedem Post. Fang mit den Nein-Antworten an, eine pro Woche."},
-    {min:0, titel:"System fehlt: Posten ohne Plan", text:"Du postest, aber ohne Plan, ohne CTA, ohne Messung. Das ist genau der Fall, für den Brandr Lab gebaut ist: einmal aufnehmen, einen Monat Content geliefert, gemessen an Anfragen."}
+    {min:8, titel:"Sichtbar: kaum Lücken", text:"Euer Betrieb ist über den Chef gut auffindbar und erreichbar. Der nächste Hebel ist Regelmäßigkeit: ein fester Materialtermin und Zahlen, damit es so bleibt."},
+    {min:5, titel:"Lücken: sichtbar, aber nicht planbar", text:"Ihr seid da, aber Anfragen kommen nicht verlässlich. Die größten Hebel sind meistens: Profil des Chefs klar, ein Anfrageweg ohne Umweg, Rückruf in 24 Stunden. Fang mit den Nein-Antworten an, eine pro Woche."},
+    {min:0, titel:"Zu leise: Anfragen kommen eher zufällig", text:"Anfragen kommen bei euch eher durch Empfehlungen und Zufall als über einen Weg, den ihr steuert. Das ist normal bei Betrieben, die gute Arbeit machen und keine Zeit für Marketing haben. Genau dafür ist Brandr Lab gebaut: Chef sichtbar machen, Arbeit zeigen, Anfragen messen."}
   ];
   var antworten = {}; // nr -> true (Ja) / false (Nein)
   var $ = function(id){return document.getElementById(id)};
@@ -22,6 +25,7 @@
 
   var liste = $('sc-fragen');
   DATEN.forEach(function(f){
+    if(GRUPPEN[f.nr]){var g=el('li',{'class':'sc-gruppe'});g.appendChild(el('div',{'class':'mono'},GRUPPEN[f.nr]));liste.appendChild(g);}
     var li = el('li',{id:'frage-'+f.nr});
     li.appendChild(el('div',{'class':'mono'},'Frage '+f.nr+' · '+f.titel));
     li.appendChild(el('h3',{id:'fr-'+f.nr+'-t'},f.frage));
@@ -37,8 +41,9 @@
   function band(score){for(var i=0;i<BAENDER.length;i++)if(score>=BAENDER[i].min)return BAENDER[i];}
   function stand(){
     var ja=0,beantwortet=0;
-    DATEN.forEach(function(f){if(f.nr in antworten){beantwortet++;if(antworten[f.nr])ja++;}});
-    return {ja:ja,beantwortet:beantwortet};
+    var pj=0;
+    DATEN.forEach(function(f){if(f.nr in antworten){beantwortet++;if(antworten[f.nr]){if(f.nr<=SCOREMAX)ja++;else pj++;}}});
+    return {ja:ja,beantwortet:beantwortet,personalJa:pj};
   }
   function zeichnen(){
     var s = stand();
@@ -47,15 +52,15 @@
       bs[0].setAttribute('aria-pressed', antworten[f.nr]===true);
       bs[1].setAttribute('aria-pressed', antworten[f.nr]===false);
     });
-    $('sc-ja').textContent = s.ja; $('sc-offen').textContent = 10 - s.beantwortet;
-    $('sc-fort').style.width = (s.beantwortet*10)+'%';
+    $('sc-ja').textContent = s.ja; $('sc-offen').textContent = GESAMT - s.beantwortet;
+    $('sc-fort').style.width = (s.beantwortet*100/GESAMT)+'%';
     var erg = $('sc-ergebnis'); erg.hidden = s.beantwortet === 0;
     var b = band(s.ja);
-    $('sc-band-punkte').textContent = s.ja+' von 10 Punkten'+(s.beantwortet<10?' · noch '+(10-s.beantwortet)+' Fragen offen':'');
+    $('sc-band-punkte').textContent = s.ja+' von 10 Punkten'+(s.beantwortet===GESAMT?' · Personal: '+s.personalJa+' von 2':' · noch '+(GESAMT-s.beantwortet)+' Fragen offen');
     $('sc-band-titel').textContent = b.titel; $('sc-band-text').textContent = b.text;
     var karten = $('sc-karten'); karten.textContent = '';
     var neins = DATEN.filter(function(f){return antworten[f.nr]===false});
-    if(s.beantwortet===10 && neins.length===0){karten.appendChild(el('p',{},'Keine offenen Baustellen. Halte den Rhythmus mit einem festen Aufnahmetag.'));return;}
+    if(s.beantwortet===GESAMT && neins.length===0){karten.appendChild(el('p',{},'Keine offenen Baustellen. Halte den Rhythmus mit einem festen Materialtermin im Monat.'));return;}
     if(neins.length===0){karten.appendChild(el('p',{},'Zu jedem Nein erscheint hier, was du tun kannst.'));return;}
     neins.forEach(function(f){
       var k = el('div',{'class':'sc-karte'});
@@ -76,7 +81,7 @@
   function melden(t){meldung.textContent=t;meldung.hidden=false;}
   $('sc-oeffnen').addEventListener('click',function(){
     var s = stand();
-    if(s.beantwortet<10){melden('Beantworte bitte zuerst alle 10 Fragen, dann passt dein Plan.');document.getElementById('selbstcheck').scrollIntoView();return;}
+    if(s.beantwortet<GESAMT){melden('Beantworte bitte zuerst alle 12 Fragen, dann passt dein Plan.');document.getElementById('selbstcheck').scrollIntoView();return;}
     meldung.hidden = true;
     var neins = DATEN.filter(function(f){return antworten[f.nr]===false}).map(function(f){return f.nr});
     var q = new URLSearchParams();
