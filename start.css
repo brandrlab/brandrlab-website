@@ -135,3 +135,7 @@ body.start{font-size:17px;line-height:1.6}
 /* Hero-Überschrift: Größe folgt der Textspalte, nicht dem Fenster (10.12.2026). Längste Zeile ≈ 4,96 em */
 @media(min-width:860px){.h2o h1{font-size:clamp(56px,6.4vw,112px)}}
 @supports(container-type:inline-size){.h2o .w>:first-child{container-type:inline-size}.h2o h1{font-size:min(19.4cqw,140px)}}
+
+/* 12.12.2026: neue Hero-Zeilen sind breiter (13 Zeichen) und haben Umlaute */
+.h2o h1 .z{padding-top:.12em}
+@supports(container-type:inline-size){.h2o h1{font-size:min(15.8cqw,140px)}}
