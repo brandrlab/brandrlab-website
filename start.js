@@ -8,8 +8,7 @@
   function zeig(e){e.classList.add('da')}
   function alles(){els.forEach(zeig);if(h1)zeig(h1)}
   if(!('IntersectionObserver' in window)){alles();return}
-  /* Bewegung reduzieren (meldet u. a. der Instagram-Browser): nur weich einblenden, nichts fliegt oder wandert */
-  var sanft=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sanft=matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.documentElement.classList.contains('ig');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){zeig(e.target);io.unobserve(e.target)}})},{rootMargin:'0px 0px -20% 0px'});
   els.forEach(function(e){io.observe(e)});
   requestAnimationFrame(function(){if(h1)zeig(h1)});
