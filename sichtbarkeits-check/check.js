@@ -16,9 +16,9 @@
   var PFLICHT = DATEN.filter(function(f){return f.nr<=SCOREMAX}).length;
   var GRUPPEN = {1:"Sichtbarkeit, Anfragen und Ablauf",11:"Bonus · nur falls ihr gerade Leute sucht, sonst einfach überspringen"};
   var BAENDER = [
-    {min:8, titel:"Sichtbar: kaum Lücken", text:"Euer Betrieb ist online gut sichtbar und Anfragen landen sauber bei euch. Der nächste Hebel ist Regelmäßigkeit: ein fester Plan für Beiträge und ein Blick auf die Zahlen, damit es so bleibt."},
-    {min:5, titel:"Lücken: sichtbar, aber nicht planbar", text:"Ihr seid online da, aber Anfragen kommen nicht verlässlich. Die größten Hebel sind meistens: ein klares Profil, regelmäßige Beiträge mit echten Einblicken und ein Anfrageweg, bei dem nach der Anfrage nichts liegen bleibt. Fang mit den Nein-Antworten an, eine pro Woche."},
-    {min:0, titel:"Zu leise: Anfragen kommen eher zufällig", text:"Anfragen kommen bei euch eher durch Empfehlungen und Zufall als über einen Weg, den ihr steuert. Das ist normal bei Betrieben, die gute Arbeit machen und keine Zeit für Marketing haben. Genau dafür ist Brandr Lab gebaut: Social Media und Online-Marketing, die euch sichtbar machen, und ein sauberer Ablauf, der aus Sichtbarkeit Anfragen macht."}
+    {min:8, titel:"Sichtbar: kaum Lücken", text:"Du bist online gut sichtbar und Anfragen landen sauber bei dir. Der nächste Hebel ist Regelmäßigkeit: ein fester Plan für Beiträge und ein Blick auf die Zahlen, damit es so bleibt."},
+    {min:5, titel:"Lücken: sichtbar, aber nicht planbar", text:"Du bist online da, aber Anfragen kommen nicht verlässlich. Die größten Hebel sind meistens: ein klares Profil, regelmäßige Beiträge mit echten Einblicken und ein Anfrageweg, bei dem nach der Anfrage nichts liegen bleibt. Fang mit den Nein-Antworten an, eine pro Woche."},
+    {min:0, titel:"Zu leise: Anfragen kommen eher zufällig", text:"Anfragen kommen bei dir eher durch Empfehlungen und Zufall als über einen Weg, den du steuerst. Das ist normal bei Selbstständigen und Unternehmen, die gute Arbeit machen und keine Zeit für Marketing haben. Genau dafür ist Brandr Lab gebaut: Social Media und Online-Marketing, die dich sichtbar machen, und ein sauberer Ablauf, der aus Sichtbarkeit Anfragen macht."}
   ];
   var antworten = {}; // nr -> true (Ja) / false (Nein)
   var $ = function(id){return document.getElementById(id)};
