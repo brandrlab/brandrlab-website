@@ -98,9 +98,8 @@
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', 'Cookie-Einstellungen');
     box.innerHTML =
-      '<p><strong>Dürfen wir messen, was funktioniert?</strong> Mit deinem Ja nutzen wir Google Analytics und das Meta-Pixel. ' +
-      'Dabei werden Cookies gesetzt und Daten auch in die USA übertragen. Du kannst das jederzeit unten auf der Seite ändern. ' +
-      '<a href="/datenschutz.html">Datenschutz</a></p>' +
+      '<p><strong>Cookies</strong> Wir nutzen Cookies von Google und Meta für Statistik und Marketing. ' +
+      'Du kannst deine Wahl jederzeit ändern. <a href="/datenschutz.html">Datenschutz</a></p>' +
       '<div class="wahl"' + (details ? '' : ' hidden') + '>' +
       '<label><input type="checkbox" checked disabled> Notwendig</label>' +
       '<label><input type="checkbox" id="bl-s"' + (w.statistik ? ' checked' : '') + '> Statistik (Google Analytics)</label>' +
