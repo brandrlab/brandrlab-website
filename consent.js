@@ -2,7 +2,7 @@
    IDs hier eintragen. Sind beide leer, erscheint auf brandrlab.de kein Banner und es passiert nichts. */
 (function () {
   var GA_ID = 'G-PCYN62QP67';      // Google Analytics 4, z. B. G-XXXXXXXXXX
-  var META_ID = '1690326449388116';    // Meta-Pixel, 15 bis 16 Ziffern
+  var META_ID = '1881951042835184';    // Meta-Pixel, 15 bis 16 Ziffern
 
   var vorschau = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   if (!GA_ID && !META_ID && !vorschau) return;
