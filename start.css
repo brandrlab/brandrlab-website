@@ -38,7 +38,7 @@ body.start{font-size:17px;line-height:1.6}
 
 /* Laufband */
 .lauf{background:var(--li);color:var(--ink);overflow:hidden;white-space:nowrap;padding:13px 0;font:400 22px/1 Anton;text-transform:uppercase}
-.lauf .spur{display:inline-flex;animation:lauf 22s linear infinite}
+.lauf .spur{display:inline-flex;animation:lauf 88s linear infinite}
 .lauf span{display:inline-flex;align-items:center}.lauf span:after{content:"";width:9px;height:9px;border-radius:50%;background:var(--ink);margin:0 22px}
 @keyframes lauf{to{transform:translateX(-50%)}}
 
