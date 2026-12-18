@@ -6,6 +6,7 @@
 <!-- Einziger Ort für den Buchungslink: hier und im Knopf unten ändern. Alle Erstgespräch-Knöpfe zeigen auf /termin/.
      Herkunft: utm_*-Parameter der Besucher-URL werden an die Buchung weitergereicht. Fehlen sie, wird die Herkunft aus dem Verweis (Referrer) abgeleitet (utm_source=Domain, medium=referral | direkt | intern). -->
 <script>(function(){var B="https://api.leadconnectorhq.com/widget/booking/feSIo3CFRtxewmreLs3G",p=new URLSearchParams(location.search);
+if(!p.get("utm_source")){try{var sv=JSON.parse(sessionStorage.getItem("bl-utm")||"{}");for(var k in sv)if(/^utm_/.test(k)&&!p.get(k))p.set(k,sv[k])}catch(e){}}
 if(!p.get("utm_source")){var r=document.referrer,h="";try{h=r?new URL(r).hostname.replace(/^www\./,""):""}catch(e){}
 if(!h){p.set("utm_source","direkt");p.set("utm_medium","none")}
 else if(h==="brandrlab.de"){p.set("utm_source","website");p.set("utm_medium","intern");try{p.set("utm_content",new URL(r).pathname)}catch(e){}}

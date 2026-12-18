@@ -72,6 +72,7 @@
     q.set('selbstcheck_band', band(s.ja).titel);
     q.set('selbstcheck_neins', neins.length ? '|'+neins.join('|')+'|' : '');
     q.set('selbstcheck_antworten', DATEN.map(function(f){return f.nr+':'+(f.nr in antworten?(antworten[f.nr]?'ja':'nein'):'übersprungen')}).join(', '));
+    try{var sv=JSON.parse(sessionStorage.getItem('bl-utm')||'{}');for(var k in sv)if(/^utm_/.test(k))q.set(k,sv[k]);}catch(e){}
     new URLSearchParams(location.search).forEach(function(v,k){if(/^utm_/.test(k))q.set(k,v)});
     // Kommt der Besuch aus der Instagram-Automation, haengt die Funnelspot-Kontakt-ID am Link: dann aktualisiert das Formular diesen Kontakt statt einen doppelten anzulegen.
     if(KID) q.set('contact_id', KID);

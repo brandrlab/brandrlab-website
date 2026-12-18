@@ -1,3 +1,18 @@
+/* Herkunft der Sitzung merken (utm_* oder externe Verweisseite), nur im Tab, ohne Cookie, ohne Weitergabe.
+   Damit /termin/ und der Sichtbarkeits-Check die erste Quelle auch nach dem Seitenwechsel kennen. */
+(function () {
+  try {
+    if (sessionStorage.getItem('bl-utm')) return;
+    var o = {};
+    new URLSearchParams(location.search).forEach(function (v, k) { if (/^utm_/.test(k) && v.length < 100) o[k] = v; });
+    if (!o.utm_source && document.referrer) {
+      var h = new URL(document.referrer).hostname.replace(/^www\./, '');
+      if (h && h !== 'brandrlab.de') { o.utm_source = h; o.utm_medium = 'referral'; }
+    }
+    if (Object.keys(o).length) sessionStorage.setItem('bl-utm', JSON.stringify(o));
+  } catch (e) {}
+})();
+
 /* Einwilligung für Google Analytics und Meta-Pixel. Ohne Zustimmung wird nichts von Google oder Meta geladen.
    IDs hier eintragen. Sind beide leer, erscheint auf brandrlab.de kein Banner und es passiert nichts. */
 (function () {
@@ -54,7 +69,8 @@
   function seitenEreignis() {
     var p = location.pathname;
     if (/^\/termin\/?$/.test(p)) melden('termin_geoeffnet', 'TerminGeoeffnet');
-    else if (/^\/pilot\/danke/.test(p)) melden('generate_lead', 'Lead', true);
+    else if (/^\/pilot\/danke/.test(p)) melden('pilot_formular_abgeschickt', 'PilotFormularAbgeschickt');
+    else if (/^\/pilot\/bestaetigt/.test(p)) melden('generate_lead', 'Lead', true);
     else if (/^\/selbstcheck\/bestaetigt/.test(p)) melden('check_bestaetigt', 'CompleteRegistration', true);
     else if (/^\/brief\/bestaetigt/.test(p)) melden('newsletter_bestaetigt', 'Subscribe', true);
   }
