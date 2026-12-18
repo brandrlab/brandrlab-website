@@ -115,3 +115,5 @@ nav a:not(.btn):not(:first-child){display:none}.end{padding:90px 0}.end h2{font-
 body{padding-bottom:76px}.wa{bottom:90px}}
 /* Tablet-Breite (761 bis 1000 px): Menü und Fußzeile passen in die Zeile (09.12.2026) */
 @media(max-width:1000px){nav .w{gap:18px}nav a{white-space:nowrap}footer .w{flex-wrap:wrap;gap:14px 22px}}
+
+.defb{background:var(--st);padding:34px 0}.def{max-width:900px;margin:0 auto;font-size:18px;line-height:29px;color:#33332f}.def b{color:var(--ink)}.def a{color:var(--dl)}.stand{font-size:14px;color:var(--gr);margin:14px 0 0}
