@@ -10,10 +10,17 @@ if(!p.get("utm_source")){var r=document.referrer,h="";try{h=r?new URL(r).hostnam
 if(!h){p.set("utm_source","direkt");p.set("utm_medium","none")}
 else if(h==="brandrlab.de"){p.set("utm_source","website");p.set("utm_medium","intern");try{p.set("utm_content",new URL(r).pathname)}catch(e){}}
 else{p.set("utm_source",h);p.set("utm_medium","referral")}}
-var q=p.toString();location.replace(B+(q?"?"+q:""))})()</script>
+var q=p.toString(),ziel=B+(q?"?"+q:""),weg=false;
+function los(){if(weg)return;weg=true;location.replace(ziel)}
+/* Erst weiterleiten, wenn Banner-Entscheidung und Messung (Seitenaufruf, termin_geoeffnet) durch sind. Notfalls nach 6 Sekunden. */
+function bereit(){setTimeout(los,700)}
+if(window.blBereit)bereit();else document.addEventListener("bl-bereit",bereit);
+setTimeout(los,6000);
+document.addEventListener("DOMContentLoaded",function(){var a=document.getElementById("tb-knopf");if(a)a.href=ziel})})()</script>
 <noscript><meta http-equiv="refresh" content="0; url=https://api.leadconnectorhq.com/widget/booking/feSIo3CFRtxewmreLs3G"></noscript>
 <link rel="stylesheet" href="/site.css"></head><body>
 <nav class="dark"><div class="w"><a href="/" aria-label="Brandr Lab Startseite"><img src="/bilder/brandrlab-lockup-horizontal-dunkel.svg" alt="Brandr Lab"></a><span class="sp"></span><a href="/angebot/">Angebot</a><a href="/ablauf/">Ablauf</a><a href="/fuer-wen/">Für wen</a><a href="/ueber-uns/">Über uns</a><a href="/blog/">Blog</a><a class="btn" href="/termin/">Erstgespräch</a></div></nav>
-<header class="kopf dark"><div class="w"><div class="mono">Erstgespräch · 30 Minuten · kostenlos</div><h1>Freien Termin wählen<span class="dot"></span></h1><p class="lead">Die Buchung öffnet sich gleich. Falls nicht, tipp auf den Knopf. Bestätigung und Google-Meet-Link kommen sofort per Mail.</p><a class="btn" href="https://api.leadconnectorhq.com/widget/booking/feSIo3CFRtxewmreLs3G">Zur Terminbuchung</a><a class="btn ghost" href="/kontakt/">Andere Wege</a></div></header>
+<header class="kopf dark"><div class="w"><div class="mono">Erstgespräch · 30 Minuten · kostenlos</div><h1>Freien Termin wählen<span class="dot"></span></h1><p class="lead">Die Buchung öffnet sich gleich (nach deiner Cookie-Auswahl). Falls nicht, tipp auf den Knopf. Bestätigung und Google-Meet-Link kommen sofort per Mail.</p><a class="btn" id="tb-knopf" href="https://api.leadconnectorhq.com/widget/booking/feSIo3CFRtxewmreLs3G">Zur Terminbuchung</a><a class="btn ghost" href="/kontakt/">Andere Wege</a><p style="margin-top:18px;font-size:14px;opacity:.7">Oder schreib uns direkt auf <a href="https://wa.me/18208004526?text=Hallo%20Brandr%20Lab%2C%20ich%20interessiere%20mich%20f%C3%BCr%20ein%20Erstgespr%C3%A4ch.">WhatsApp</a> oder an <a href="mailto:hallo@brandrlab.de">hallo@brandrlab.de</a>.</p></div></header>
 <footer><div class="w"><img src="/bilder/brandrlab-lockup-horizontal-dunkel.svg" alt="Brandr Lab"><span class="sp"></span><a href="/angebot/">Angebot</a><a href="/ablauf/">Ablauf</a><a href="/fuer-wen/">Für wen</a><a href="/ueber-uns/">Über uns</a><a href="/blog/">Blog</a><a href="/kontakt/">Kontakt</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><span>© 2026 Brandr Lab</span></div></footer>
+<script src="/consent.js" defer></script>
 </body></html>

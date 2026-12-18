@@ -53,7 +53,8 @@
   /* Bestätigungsseiten zählen als Abschluss */
   function seitenEreignis() {
     var p = location.pathname;
-    if (/^\/pilot\/danke/.test(p)) melden('generate_lead', 'Lead', true);
+    if (/^\/termin\/?$/.test(p)) melden('termin_geoeffnet', 'TerminGeoeffnet');
+    else if (/^\/pilot\/danke/.test(p)) melden('generate_lead', 'Lead', true);
     else if (/^\/selbstcheck\/bestaetigt/.test(p)) melden('check_bestaetigt', 'CompleteRegistration', true);
     else if (/^\/brief\/bestaetigt/.test(p)) melden('newsletter_bestaetigt', 'Subscribe', true);
   }
@@ -79,6 +80,9 @@
     });
   }
 
+  /* Meldet Seiten, die auf das Tracking warten (z. B. /termin/), dass Entscheidung und Senden durch sind */
+  function fertig() { window.blBereit = true; document.dispatchEvent(new Event('bl-bereit')); }
+
   function entscheiden(statistik, marketing) {
     var vorher = lesen();
     var w = { statistik: statistik, marketing: marketing, am: new Date().toISOString() };
@@ -88,6 +92,7 @@
     if (widerrufen) { cookiesLoeschen(); location.reload(); return; }
     if (geladen && vorher && (vorher.statistik !== statistik || vorher.marketing !== marketing)) { location.reload(); return; }
     laden(w);
+    fertig();
   }
 
   function banner(details) {
@@ -136,5 +141,5 @@
   }
 
   var stand = lesen();
-  if (stand) laden(stand); else banner(false);
+  if (stand) { laden(stand); fertig(); } else banner(false);
 })();
